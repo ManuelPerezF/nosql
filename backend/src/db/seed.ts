@@ -1,7 +1,5 @@
+import "dotenv/config";
 import { MongoClient } from "mongodb";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 const uri = process.env.MONGODB_URI;
 
@@ -43,7 +41,7 @@ async function main() {
     { genre_id: 2, name: "Comedy" },
     { genre_id: 3, name: "Drama" },
     { genre_id: 4, name: "Science Fiction" },
-    { genre_id: 5, name: "Horror" }
+    { genre_id: 5, name: "Horror" },
   ]);
 
   await db.collection("actors").insertMany([
@@ -56,7 +54,7 @@ async function main() {
     { actor_id: 7, name: "Jorge Salinas" },
     { actor_id: 8, name: "Valeria Cruz" },
     { actor_id: 9, name: "Pablo Santos" },
-    { actor_id: 10, name: "Mariana Ríos" }
+    { actor_id: 10, name: "Mariana Ríos" },
   ]);
 
   await db.collection("movies").insertMany([
@@ -79,7 +77,7 @@ async function main() {
     { movie_id: 17, title: "Laugh Factory", year: 2022, genre_id: 2, genre_name: "Comedy", actor_ids: [9, 10], list_price: 46 },
     { movie_id: 18, title: "Broken Bridge", year: 2020, genre_id: 3, genre_name: "Drama", actor_ids: [4, 6], list_price: 57 },
     { movie_id: 19, title: "Alien Signal", year: 2023, genre_id: 4, genre_name: "Science Fiction", actor_ids: [5, 8], list_price: 82 },
-    { movie_id: 20, title: "Red Moon", year: 2022, genre_id: 5, genre_name: "Horror", actor_ids: [3, 7], list_price: 53 }
+    { movie_id: 20, title: "Red Moon", year: 2022, genre_id: 5, genre_name: "Horror", actor_ids: [3, 7], list_price: 53 },
   ]);
 
   await db.collection("users").insertMany([
@@ -97,7 +95,7 @@ async function main() {
     { user_id: 12, first_name: "Lucía", last_name: "Santos", country: "Argentina" },
     { user_id: 13, first_name: "Fernando", last_name: "Cruz", country: "Mexico" },
     { user_id: 14, first_name: "Paola", last_name: "Flores", country: "United States" },
-    { user_id: 15, first_name: "Mateo", last_name: "Reyes", country: "Spain" }
+    { user_id: 15, first_name: "Mateo", last_name: "Reyes", country: "Spain" },
   ]);
 
   await db.collection("interactions").insertMany([
@@ -120,7 +118,7 @@ async function main() {
     { user_id: 3, movie_id: 20, type: "purchase", rating: 4, price_paid: 53, viewed_at: new Date("2024-04-15") },
     { user_id: 4, movie_id: 5, type: "view", rating: 4, price_paid: 50, viewed_at: new Date("2024-04-18") },
     { user_id: 8, movie_id: 14, type: "view", rating: 3, price_paid: 54, viewed_at: new Date("2024-04-21") },
-    { user_id: 14, movie_id: 11, type: "purchase", rating: 5, price_paid: 80, viewed_at: new Date("2024-04-25") }
+    { user_id: 14, movie_id: 11, type: "purchase", rating: 5, price_paid: 80, viewed_at: new Date("2024-04-25") },
   ]);
 
   console.log("Base de datos MovieStream creada");
@@ -130,4 +128,5 @@ async function main() {
 main().catch(async (error) => {
   console.error("Error:", error);
   await client.close();
+  process.exit(1);
 });
